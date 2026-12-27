@@ -1,50 +1,125 @@
-Welcome to the -----Data  warehouse and analytics project----- repository!
-# 📊 [Project Name] – Data Warehouse & Analytics Project
+# Data Warehouse and Analytics Project
 
-## 📌 Project Details
-This project demonstrates the design and implementation of a centralized **Data Warehouse** built to bring together raw, scattered data from multiple business operations into one single, reliable system. Instead of analyzing messy spreadsheets or separate databases, this warehouse organizes historical data so it is clean, consistent, and ready for fast decision-making.
+Welcome to the **Data Warehouse and Analytics Project** repository! 🚀  
+This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actionable insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics.
+
+---
+## ❓ Why a Data Warehouse?
+
+### Challenges without a Data Warehouse
+- **Scattered data:** Sales are in the CRM, while product costs are in the ERP.
+- **Inconsistent data:** One system stores gender as "M", another as "Male".
+- **Duplicates:** The same customer appears twice, so the customer count is wrong.
+- **Slow reporting:** Someone spends hours merging Excel files for a monthly report.
+- *Example:* A retail store keeps sales, customers and products in separate Excel files. To create a monthly report, someone has to copy data between files and match it using formulas like VLOOKUP. This takes hours, and one wrong formula can give wrong results.
+
+
+### Benefits with a Data Warehouse
+- **One central place:** Sales and product costs can be joined to calculate profit.
+- **Clean data:** "M" and "Male" are both standardized to "Male".
+- **Accurate counts:** Duplicate customer records are removed.
+- **Faster reporting:** One SQL query shows monthly sales by product.
+- *Example:* The store loads these files into a data warehouse, where the data is cleaned and joined. Now a single SQL query creates the monthly report.
+
+
+## 🏗️ Data Architecture
+
+The data architecture for this project follows Medallion Architecture **Bronze**, **Silver**, and **Gold** layers:
+![Data Architecture](docs/data_architecture.png)
+
+1. **Bronze Layer**: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
+2. **Silver Layer**: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
+3. **Gold Layer**: Houses business-ready data modeled into a star schema required for reporting and analytics.
+
+---
+## 📖 Project Overview
+
+This project involves:
+
+1. **Data Architecture**: Designing a Modern Data Warehouse Using Medallion Architecture **Bronze**, **Silver**, and **Gold** layers.
+2. **ETL Pipelines**: Extracting, transforming, and loading data from source systems into the warehouse.
+3. **Data Modeling**: Developing fact and dimension tables optimized for analytical queries.
+4. **Analytics & Reporting**: Creating SQL-based reports and dashboards for actionable insights.
+
+🎯 This repository is an excellent resource for professionals and students looking to showcase expertise in:
+- SQL Development
+- Data Architect
+- Data Engineering  
+- ETL Pipeline Developer  
+- Data Modeling  
+- Data Analytics  
 
 ---
 
-## 🎯 Main Aim
-The primary aim of this project is to build a unified data repository that turns raw operational data into clear, actionable business insights—helping teams track performance, spot trends, and make data-driven decisions quickly.
+## 🛠️ Important Links & Tools:
+
+Everything is for Free!
+- **[Datasets](datasets/):** Access to the project dataset (csv files).
+- **[SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads):** Lightweight server for hosting your SQL database.
+- **[SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16):** GUI for managing and interacting with databases.
+- **[Git Repository](https://github.com/):** Set up a GitHub account and repository to manage, version, and collaborate on your code efficiently.
+- **[DrawIO](https://www.drawio.com/):** Design data architecture, models, flows, and diagrams.
+- **[Notion](https://www.notion.com/):** All-in-one tool for project management and organization.
+- **[Notion Project Steps](https://thankful-pangolin-2ca.notion.site/SQL-Data-Warehouse-Project-16ed041640ef80489667cfe2f380b269?pvs=4):** Access to All Project Phases and Tasks.
 
 ---
 
-## 🚀 Key Objectives
-* **Centralize Data:** Combine data from different sources (such as sales, customers, and products) into one single source of truth.
-* **Improve Data Quality:** Clean raw data by removing duplicates, fixing formatting errors, and handling missing values before storage.
-* **Optimize for Fast Queries:** Organize data using a structured model (Fact and Dimension tables) so complex reports run smoothly and quickly.
-* **Enable Historical Tracking:** Store time-based records to compare performance across days, months, and years.
+## 🚀 Project Requirements
+
+### Building the Data Warehouse (Data Engineering)
+
+#### Objective
+Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
+
+#### Specifications
+- **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
+- **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
+- **Integration**: Combine both sources into a single, user-friendly data model designed for analytical queries.
+- **Scope**: Focus on the latest dataset only; historization of data is not required.
+- **Documentation**: Provide clear documentation of the data model to support both business stakeholders and analytics teams.
 
 ---
 
-## 📋 Project Requirements
+### BI: Analytics & Reporting (Data Analysis)
 
-### 1. Data Sources
-* Raw datasets covering **[mention your domain, e.g., Retail Sales, Customer Profiles, Product Inventory]** in CSV, JSON, or relational database formats.
+#### Objective
+Develop SQL-based analytics to deliver detailed insights into:
+- **Customer Behavior**
+- **Product Performance**
+- **Sales Trends**
 
-### 2. Tools & Technologies
-* **Data Warehouse Platform:** [e.g., Snowflake / BigQuery / PostgreSQL / SQL Server]
-* **Data Cleaning & ETL:** [e.g., SQL / Python / dbt]
-* **Reporting & Visualization:** [e.g., Power BI / Tableau / Excel]
+These insights empower stakeholders with key business metrics, enabling strategic decision-making.  
 
-### 3. Functional Requirements
-* Automated extraction and cleaning of raw records.
-* Separation of transactional metrics (**Fact tables**) and descriptive details (**Dimension tables**).
-* Support for historical data analysis without overwriting past records.
+For more details, refer to [docs/requirements.md](docs/requirements.md).
 
----
+## 📂 Repository Structure
+```
+data-warehouse-project/
+│
+├── datasets/                           # Raw datasets used for the project (ERP and CRM data)
+│
+├── docs/                               # Project documentation and architecture details
+│   ├── etl.drawio                      # Draw.io file shows all different techniquies and methods of ETL
+│   ├── data_architecture.drawio        # Draw.io file shows the project's architecture
+│   ├── data_catalog.md                 # Catalog of datasets, including field descriptions and metadata
+│   ├── data_flow.drawio                # Draw.io file for the data flow diagram
+│   ├── data_models.drawio              # Draw.io file for data models (star schema)
+│   ├── naming-conventions.md           # Consistent naming guidelines for tables, columns, and files
+│
+├── scripts/                            # SQL scripts for ETL and transformations
+│   ├── bronze/                         # Scripts for extracting and loading raw data
+│   ├── silver/                         # Scripts for cleaning and transforming data
+│   ├── gold/                           # Scripts for creating analytical models
+│
+├── tests/                              # Test scripts and quality files
+│
+├── README.md                           # Project overview and instructions
+├── LICENSE                             # License information for the repository
+├── .gitignore                          # Files and directories to be ignored by Git
+└── requirements.txt                    # Dependencies and requirements for the project
+```
+---## 🌟 About Me
+Hi there! I'm **Haritha**, I really enjoyed working on this project !!!
 
-## 📈 Analytics & Reporting
-Once data is loaded into the warehouse, it powers interactive dashboards and analytical reports designed to answer critical business questions:
 
-* **Sales Performance:** Total revenue, order volume, and profit margins broken down by region, category, and time period.
-* **Customer Insights:** Customer retention rates, top-spending customer segments, and purchasing behavior trends.
-* **Product Analysis:** Best-selling items, slow-moving inventory, and pricing impact on sales.
-* **Trend Forecasting:** Month-over-month (MoM) and year-over-year (YoY) growth comparisons to support future planning.
 
----
-
-## 👤 About me
-Hii ! there I am haritha! I am happy to be working on the data warehouse project.
